@@ -2,11 +2,13 @@
 import { useRef, useState } from 'react'
 import { useNavigate } from 'react-router'
 import { useInterview } from '../hooks/useInterview.js'
+import { useAuth } from '../../auth/hooks/useAuth'
 import "../style/home.scss"
 
 const Home = () => {
 
     const { loading, generateReport, reports } = useInterview()
+    const { handleLogout: logoutUser } = useAuth()
 
     const [jobDescription, setJobDescription] = useState("")
     const [selfDescription, setSelfDescription] = useState("")
@@ -14,6 +16,12 @@ const Home = () => {
 
     const resumeInputRef = useRef(null)
     const navigate = useNavigate()
+
+    // Logout user using existing authentication context
+    const handleLogout = async () => {
+        await logoutUser()
+        navigate('/login')
+    }
 
     // Handle resume selection
     const handleFileChange = (e) => {
@@ -91,11 +99,32 @@ const Home = () => {
     return (
         <div className='home-page'>
 
+            {/* Logout Button - Fixed at top right */}
+            <button
+                onClick={handleLogout}
+                style={{
+                    position: "fixed",
+                    top: "24px",
+                    right: "32px",
+                    padding: "10px 24px",
+                    background: "#ff2878",
+                    color: "white",
+                    border: "none",
+                    borderRadius: "8px",
+                    cursor: "pointer",
+                    fontWeight: "600",
+                    zIndex: 1000
+                }}
+            >
+                Logout
+            </button>
+
             {/* Page Header */}
             <header className='page-header'>
                 <h1>
                     Create Your Custom <span className='highlight'>Interview Plan</span>
                 </h1>
+
                 <p>
                     Let our AI analyze the job requirements and your unique profile to
                     build a winning strategy.
@@ -119,6 +148,7 @@ const Home = () => {
                                     <path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16" />
                                 </svg>
                             </span>
+
                             <h2>Target Job Description</h2>
                             <span className='badge badge--required'>Required</span>
                         </div>
@@ -151,6 +181,7 @@ const Home = () => {
                                     <circle cx="12" cy="7" r="4" />
                                 </svg>
                             </span>
+
                             <h2>Your Profile</h2>
                         </div>
 
@@ -197,7 +228,6 @@ const Home = () => {
                                 />
 
                             </label>
-
                         </div>
 
                         {/* OR Divider */}
@@ -264,6 +294,7 @@ const Home = () => {
                             viewBox="0 0 24 24" fill="currentColor">
                             <path d="M12 2l2.4 7.4H22l-6.2 4.5 2.4 7.4L12 17l-6.2 4.3 2.4-7.4L2 9.4h7.6z" />
                         </svg>
+
                         Generate My Interview Strategy
                     </button>
 
