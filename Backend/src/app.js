@@ -6,11 +6,15 @@ const app = express()
 
 app.use(express.json())
 app.use(cookieParser())
-app.use(cors({
-    origin: "http://localhost:5173",
-    credentials: true
-}))
+const allowedOrigins = [
+    "http://localhost:5173",
+    "https://aceinterview-ai-frontend.onrender.com"
+];
 
+app.use(cors({
+    origin: allowedOrigins,
+    credentials: true
+}));
 /* require all the routes here */
 const authRouter = require("./routes/auth.routes")
 const interviewRouter = require("./routes/interview.routes")
