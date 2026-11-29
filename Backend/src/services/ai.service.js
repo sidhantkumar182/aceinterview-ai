@@ -55,26 +55,84 @@ async function generateInterviewReport({ resume, selfDescription, jobDescription
 
 }
 
+//i change it becz chrome copy i  installed earlier didnt worked properly so i am going with chrome installed in my setup or if this also not work we can go with brave to generate pdf using puppeter
 
+/*this one is for local setup not render version
+async function generatePdfFromHtml(htmlContent) {
+    const browser = await puppeteer.launch({
+        executablePath: "C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe",
+        headless: true,
+        args: ["--no-sandbox", "--disable-setuid-sandbox"]
+    });
+
+    try {
+        const page = await browser.newPage();
+
+        await page.setContent(htmlContent, {
+            waitUntil: "networkidle0"
+        });
+
+        const pdfBuffer = await page.pdf({
+            format: "A4",
+            printBackground: true,
+            margin: {
+                top: "20mm",
+                bottom: "20mm",
+                left: "15mm",
+                right: "15mm"
+            }
+        });
+
+        return pdfBuffer;
+    } finally {
+        await browser.close();
+    }
+}*/
 
 async function generatePdfFromHtml(htmlContent) {
-    const browser = await puppeteer.launch()
-    const page = await browser.newPage();
-    await page.setContent(htmlContent, { waitUntil: "networkidle0" })
+    const launchOptions = {
+        headless: true,
+        args: [
+            "--no-sandbox",
+            "--disable-setuid-sandbox"
+        ]
+    };
 
-    const pdfBuffer = await page.pdf({
-        format: "A4", margin: {
-            top: "20mm",
-            bottom: "20mm",
-            left: "15mm",
-            right: "15mm"
-        }
-    })
+    // Use installed Chrome on your Windows computer.
+    // On Render (Linux), Puppeteer uses its downloaded Chrome.
+    if (process.platform === "win32") {
+        launchOptions.executablePath =
+            process.env.PUPPETEER_EXECUTABLE_PATH ||
+            "C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe";
+    }
 
-    await browser.close()
+    const browser = await puppeteer.launch(launchOptions);
 
-    return pdfBuffer
+    try {
+        const page = await browser.newPage();
+
+        await page.setContent(htmlContent, {
+            waitUntil: "networkidle0"
+        });
+
+        const pdfBuffer = await page.pdf({
+            format: "A4",
+            printBackground: true,
+            margin: {
+                top: "20mm",
+                bottom: "20mm",
+                left: "15mm",
+                right: "15mm"
+            }
+        });
+
+        return pdfBuffer;
+    } finally {
+        await browser.close();
+    }
 }
+
+
 
 async function generateResumePdf({ resume, selfDescription, jobDescription }) {
 
