@@ -1,14 +1,20 @@
 
-import { useRef, useState } from 'react'
-import { useNavigate } from 'react-router'
-import { useInterview } from '../hooks/useInterview.js'
-import { useAuth } from '../../auth/hooks/useAuth'
-import "../style/home.scss"
+import { useRef, useState } from 'react';
+import { useNavigate } from 'react-router';
+import { useAuth } from "../../auth/hooks/useAuth.js";
+import { useInterview } from '../hooks/useInterview.js';
+import "../style/home.scss";
 
 const Home = () => {
 
-    const { loading, generateReport, reports } = useInterview()
-    const { handleLogout: logoutUser } = useAuth()
+    const {
+        loading,
+        generatingReport,
+        generateReport,
+        reports
+    } = useInterview()
+
+    const { handleLogout } = useAuth()
 
     const [jobDescription, setJobDescription] = useState("")
     const [selfDescription, setSelfDescription] = useState("")
@@ -16,12 +22,6 @@ const Home = () => {
 
     const resumeInputRef = useRef(null)
     const navigate = useNavigate()
-
-    // Logout user using existing authentication context
-    const handleLogout = async () => {
-        await logoutUser()
-        navigate('/login')
-    }
 
     // Handle resume selection
     const handleFileChange = (e) => {
@@ -88,10 +88,26 @@ const Home = () => {
         }
     }
 
+    // Dashboard reports loading screen
     if (loading) {
         return (
             <main className='loading-screen'>
-                <h1>Loading your interview plan...</h1>
+                <h1>Loading your dashboard...</h1>
+            </main>
+        )
+    }
+
+    // Interview strategy generation loading screen
+    if (generatingReport) {
+        return (
+            <main className='loading-screen loading-screen--generating'>
+                <h1>Preparing your interview strategy...</h1>
+
+                <p>
+                    Analyzing your profile and job description.
+                    Your personalized roadmap and interview questions
+                    are being generated. Please wait...
+                </p>
             </main>
         )
     }
@@ -99,22 +115,10 @@ const Home = () => {
     return (
         <div className='home-page'>
 
-            {/* Logout Button - Fixed at top right */}
+            {/* Logout Button */}
             <button
                 onClick={handleLogout}
-                style={{
-                    position: "fixed",
-                    top: "24px",
-                    right: "32px",
-                    padding: "10px 24px",
-                    background: "#ff2878",
-                    color: "white",
-                    border: "none",
-                    borderRadius: "8px",
-                    cursor: "pointer",
-                    fontWeight: "600",
-                    zIndex: 1000
-                }}
+                className='logout-btn'
             >
                 Logout
             </button>
@@ -124,7 +128,6 @@ const Home = () => {
                 <h1>
                     Create Your Custom <span className='highlight'>Interview Plan</span>
                 </h1>
-
                 <p>
                     Let our AI analyze the job requirements and your unique profile to
                     build a winning strategy.
@@ -148,7 +151,6 @@ const Home = () => {
                                     <path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16" />
                                 </svg>
                             </span>
-
                             <h2>Target Job Description</h2>
                             <span className='badge badge--required'>Required</span>
                         </div>
@@ -157,7 +159,8 @@ const Home = () => {
                             value={jobDescription}
                             onChange={(e) => setJobDescription(e.target.value)}
                             className='panel__textarea'
-                            placeholder={`Paste the full job description here...\ne.g. 'Senior Frontend Engineer at Google requires proficiency in React, TypeScript, and large-scale system design...'`}
+                            placeholder={`Paste the full job description here...
+e.g. 'Senior Frontend Engineer at Google requires proficiency in React, TypeScript, and large-scale system design...'`}
                             maxLength={5000}
                         />
 
@@ -181,7 +184,6 @@ const Home = () => {
                                     <circle cx="12" cy="7" r="4" />
                                 </svg>
                             </span>
-
                             <h2>Your Profile</h2>
                         </div>
 
@@ -228,6 +230,7 @@ const Home = () => {
                                 />
 
                             </label>
+
                         </div>
 
                         {/* OR Divider */}
@@ -288,14 +291,16 @@ const Home = () => {
                     <button
                         onClick={handleGenerateReport}
                         className='generate-btn'
-                        disabled={loading}
+                        disabled={generatingReport}
                     >
                         <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16"
                             viewBox="0 0 24 24" fill="currentColor">
                             <path d="M12 2l2.4 7.4H22l-6.2 4.5 2.4 7.4L12 17l-6.2 4.3 2.4-7.4L2 9.4h7.6z" />
                         </svg>
 
-                        Generate My Interview Strategy
+                        {generatingReport
+                            ? "Preparing Your Strategy..."
+                            : "Generate My Interview Strategy"}
                     </button>
 
                 </div>

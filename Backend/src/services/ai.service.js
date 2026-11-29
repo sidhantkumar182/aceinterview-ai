@@ -32,28 +32,70 @@ const interviewReportSchema = z.object({
     title: z.string().describe("The title of the job for which the interview report is generated"),
 })
 
-async function generateInterviewReport({ resume, selfDescription, jobDescription }) {
 
+async function generateInterviewReport({
+    resume,
+    selfDescription,
+    jobDescription
+}) {
 
-    const prompt = `Generate an interview report for a candidate with the following details:
-                        Resume: ${resume}
-                        Self Description: ${selfDescription}
-                        Job Description: ${jobDescription}
-`
+    const prompt = `
+    Generate a detailed interview preparation report for a candidate.
+
+    Candidate Information:
+
+    Resume:
+    ${resume?.trim() || "Not provided"}
+
+    Self Description:
+    ${selfDescription?.trim() || "Not provided"}
+
+    Job Description:
+    ${jobDescription}
+
+    Instructions:
+
+    1. If both resume and self-description are provided,
+       analyze both to evaluate the candidate.
+
+    2. If only the resume is provided,
+       use the resume to understand the candidate's skills,
+       education, and experience.
+
+    3. If only the self-description is provided,
+       generate the report using the self-description.
+       Do not assume that missing resume information means
+       the candidate has no skills or experience.
+
+    4. Compare the available candidate information with
+       the job description.
+
+    5. Generate a realistic match score between 0 and 100.
+
+    6. Generate relevant technical and behavioral interview
+       questions with their intentions and suggested answers.
+
+    7. Identify skill gaps based on the available information
+       and job requirements.
+
+    8. Create a practical day-wise interview preparation plan.
+
+    Do not invent qualifications, work experience, or
+    achievements that the candidate has not provided.
+    `;
 
     const response = await ai.models.generateContent({
-       model: "gemini-3.5-flash-lite",
+        model: "gemini-3.5-flash-lite",
         contents: prompt,
         config: {
             responseMimeType: "application/json",
             responseSchema: zodToJsonSchema(interviewReportSchema),
         }
-    })
+    });
 
-    return JSON.parse(response.text)
-
-
+    return JSON.parse(response.text);
 }
+
 
 //i change it becz chrome copy i  installed earlier didnt worked properly so i am going with chrome installed in my setup or if this also not work we can go with brave to generate pdf using puppeter
 

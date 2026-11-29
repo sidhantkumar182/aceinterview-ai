@@ -40,7 +40,7 @@ export const useAuth = () => {
                 return false;
             }
 
-            setUser(data.user);
+            // Registration does not automatically authenticate the user.
             return true;
 
         } catch (err) {

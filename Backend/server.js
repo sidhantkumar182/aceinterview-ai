@@ -2,8 +2,8 @@
 require("dotenv").config();
 
 // DNS configuration (not required for Render)
-// const dns = require("dns");
-// dns.setServers(["1.1.1.1", "8.8.8.8"]);
+ const dns = require("dns");
+dns.setServers(["1.1.1.1", "8.8.8.8"]);
 
 const app = require("./src/app");
 const connectToDB = require("./src/config/database");
