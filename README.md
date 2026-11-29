@@ -48,13 +48,22 @@ The report helps you understand your job-profile match, practice technical and b
 
 ## 🖼️ Project Preview
 
-> Add screenshots or a short demo GIF here to show the application interface and generated report.
+### 1. User Registration
+<img width="1463" height="912" alt="register" src="https://github.com/user-attachments/assets/b69d5eb5-a116-4c40-b2ad-1535973bc14d" />
 
-<!-- Suggested:
-<p align="center">
-  <img src="docs/screenshots/dashboard.png" alt="ACE Interview AI dashboard" width="80%">
-</p>
--->
+
+### 2. Create Your Interview Strategy
+<img width="1859" height="907" alt="INPUTS" src="https://github.com/user-attachments/assets/015874bd-bbbf-420f-ae43-4e7f8165f6fd" />
+
+
+### 3. Personalized Preparation Roadmap
+<img width="1910" height="913" alt="prep_roadmap" src="https://github.com/user-attachments/assets/b144b52d-2e8c-4bd6-85e6-960529abda06" />
+
+
+### 4. Technical Interview Questions
+<img width="1643" height="885" alt="Q A" src="https://github.com/user-attachments/assets/6fa9e5a8-0270-4363-9f92-9fd41b41a1f0" />
+
+
 
 ## 🛠️ Tech Stack
 
